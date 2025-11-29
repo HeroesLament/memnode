@@ -1,0 +1,101 @@
+[project]
+name = "memnode"
+version = "0.1.0"
+description = "In-memory functional graph database engine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Your Name" }
+]
+dependencies = [
+    "basedpyright>=1.34.0",
+]
+
+[tool.poe.tasks]
+lint = "ruff check ."
+lint-fix = "ruff check . --fix"
+format = "ruff format ."
+type = "basedpyright"
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.14.7",
+    "poethepoet>=0.38.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.7",
+    "poethepoet>=0.38.0",
+]
+
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+# Only include memnode/, ignore examples/
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["memnode*"]
+exclude = ["examples", "examples.*"]
+
+[tool.ruff]
+line-length = 120
+
+exclude = [
+    "src/examples/",
+    "examples/",
+    "tests/",
+]
+
+[tool.ruff.lint]
+select = [
+  "E", "F", "W", "B", "ISC", "C4"
+]
+
+ignore = [
+  "B006",
+  "B023",
+  "ANN001",
+  "E731",
+  "C901",
+  "PLR0915",
+  "S101",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+[tool.basedpyright]
+# NOT strict — memnode is highly dynamic.
+typeCheckingMode = "basic"
+
+# Good signals, low noise:
+reportMissingImports = "error"
+reportOptionalMemberAccess = "warning"
+reportGeneralTypeIssues = "warning"
+
+# Avoid warnings that interfere with dynamic internals:
+reportMissingParameterType = "none"
+reportMissingTypeArgument = "none"
+reportUnknownMemberType = "none"
+reportUntypedFunctionDecorator = "none"
+
+exclude = [
+    "src/tests/",
+    "src/examples/",
+    "src/memnode/runtime/",
+    "src/memnode/dispatcher/",
+    "src/memnode/engine/",
+    ".venv/",
+    "**/.venv/",
+    "**/site-packages/**",
+]
